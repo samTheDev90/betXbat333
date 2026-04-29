@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betxbat333 - Kabaddi</title>
+    <style>
+        /* =========================================
+           VARIABLES & RESET
+        ========================================= */
+        :root {
+            --primary-pink: #7c3aed; 
+            --dark-bg: #222222;
+            --dark-blue: #1b3858;
+            --light-blue: #7bb5e8;
+            --light-pink: #fca7b8;
+            --text-light: #ffffff;
+            --border-color: #d1d5db;
+            --highlight-yellow: #f7b713;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #5b21b6; 
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           HEADER (Logged In State)
+        ========================================= */
+        .top-header {
+            background-color: var(--dark-bg);
+            padding: 10px 0;
+            color: white;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-bar input {
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: none;
+            width: 250px;
+        }
+
+        .account-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .balance-box {
+            background-color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight { color: var(--primary-pink); }
+
+        .badge-plus {
+            background-color: transparent;
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+        }
+
+        .btn-icon {
+            background-color: #444;
+            color: var(--primary-pink);
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .dropdown-account {
+            background-color: #333;
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        .main-nav {
+            background-color: var(--primary-pink);
+            border-bottom: 2px solid #ccc;
+            color: white;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 12px 10px;
+            position: relative;
+            border-right: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .nav-links li a.active {
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            background-color: red;
+            color: white;
+            font-size: 0.65rem;
+            padding: 1px 4px;
+            border-radius: 2px;
+            margin-left: 2px;
+        }
+
+        .nav-settings {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .toggle-btn {
+            background-color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        /* =========================================
+           3-COLUMN LAYOUT & SIDEBAR
+        ========================================= */
+        .three-col-main {
+            display: grid;
+            grid-template-columns: 200px 1fr 300px;
+            gap: 15px;
+            margin-top: 15px;
+            align-items: start;
+            min-height: 80vh;
+        }
+
+        .sidebar-column {
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-header {
+            background-color: #111;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .sidebar-header.active-header {
+            background-color: #000; 
+            height: 35px; /* Replicating the empty black bar from screenshot */
+        }
+
+        .sidebar-list {
+            list-style: none;
+            background-color: #fff;
+        }
+
+        .sidebar-list li {
+            padding: 10px;
+            font-size: 0.85rem;
+            color: #333;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-list li:hover {
+            background-color: #f0f2f5;
+        }
+
+        /* =========================================
+           CENTER COLUMN
+        ========================================= */
+        .center-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .news-ticker {
+            background-color: #1a2a3a;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .news-label {
+            background-color: #2c3e50;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            white-space: nowrap;
+            border-right: 1px solid #444;
+        }
+
+        .marquee-box {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            color: #00d2ff;
+            font-size: 0.85rem;
+            animation: scroll-left 25s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .kabaddi-banner {
+            width: 100%;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .kabaddi-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Highlights Table */
+        .highlights-section {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .highlights-header {
+            background-color: var(--highlight-yellow);
+            color: #000;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-by {
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .view-by select {
+            padding: 2px 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            background-color: #fff;
+        }
+
+        .table-header {
+            display: flex;
+            background-color: #dfe4ea;
+            padding: 5px 0;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-empty { flex: 1; }
+        .header-col { width: 100px; }
+        .header-pin { width: 30px; }
+
+        /* Footer inside center */
+        .center-footer {
+            background-color: #f4f6f8;
+            padding: 40px 20px 20px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            margin-top: 10px;
+        }
+
+        .social-icons {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .divider-line {
+            height: 1px;
+            background-color: #d1d5db;
+            margin: 0 auto 25px;
+            width: 80%;
+            position: relative;
+        }
+
+        .browser-info {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #555;
+            font-size: 0.8rem;
+            margin: 0 3px;
+        }
+
+        /* =========================================
+           RIGHT COLUMN (Bet Slip)
+        ========================================= */
+        .betslip-container {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 8px 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .betslip-body {
+            min-height: 250px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .empty-slip-msg {
+            font-size: 0.85rem;
+            color: #333;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .slip-item {
+            background: #f0f2f5;
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--light-blue);
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 1024px) {
+            .three-col-main { grid-template-columns: 1fr; }
+            .nav-links { overflow-x: auto; white-space: nowrap; }
+        }
+
+        @media (max-width: 768px) {
+            .account-area, .nav-settings { display: none; }
+            .mobile-menu-toggle { display: block; }
+            .table-header { display: none; }
+        }
+    </style>
+</head>
+<body class="kabaddi-page">
+
+    <header class="top-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../../../index.html" style="font-size: 1.5rem; font-style: italic; font-weight: bold; color: white;">Betxbat333</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search Events">
+            </div>
+            <div class="account-area">
+                <div class="balance-box">
+                    <span class="balance-text">Main Balance <strong class="highlight">USD 0.00</strong></span>
+                    <span class="exposure-text">Exposure <strong class="highlight">0.00</strong></span>
+                    <span class="badge-plus">+3</span>
+                </div>
+                <button class="btn-icon">↺</button>
+                <div class="dropdown-account">👤 My Account ▼</div>
+            </div>
+            <div class="mobile-menu-toggle">☰</div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../in-play/inplay.html">In-Play</a></li>
+                <li><a href="../multimarket/multimarket.html">Multi Markets</a></li>
+                <li><a href="../Cricket/cricket.html">Cricket <span class="badge">3</span></a></li>
+                <li><a href="../soccer/soccer.html">Soccer <span class="badge">5</span></a></li>
+                <li><a href="../tennis/tennis.html">Tennis <span class="badge">9</span></a></li>
+                <li><a href="#">Virtual Cricket</a></li>
+                <li><a href="../e-soccer/e-soccer.html">E-Soccer <span class="badge">4</span></a></li>
+                <li><a href="#" class="active">Kabaddi <span class="badge">0</span></a></li>
+            </ul>
+            <div class="nav-settings">
+                <span class="timezone">Time Zone : GMT+5:30</span>
+                <div class="toggle-btn">One Click Bet</div>
+                <div class="setting-icon">⚙ Setting</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container three-col-main">
+        
+        <aside class="sidebar-column">
+            <div class="sidebar-header">Sports</div>
+            <ul class="sidebar-list">
+                <li>All Sports</li>
+            </ul>
+            <div class="sidebar-header active-header"></div>
+        </aside>
+
+        <section class="center-column">
+
+            <div class="news-ticker">
+                <div class="news-label">🎤 News</div>
+                <div class="marquee-box">
+                    <div class="marquee-text">Event : Hyderabad Ki...</div>
+                </div>
+            </div>
+
+            <div class="kabaddi-banner">

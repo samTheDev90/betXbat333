@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betxbat333 - Soccer</title>
+    <style>
+        /* =========================================
+           VARIABLES & RESET
+        ========================================= */
+        :root {
+            --primary-pink: #7c3aed; 
+            --dark-bg: #222222;
+            --dark-blue: #1b3858;
+            --light-blue: #7bb5e8;
+            --light-pink: #fca7b8;
+            --text-light: #ffffff;
+            --border-color: #d1d5db;
+            --highlight-yellow: #f7b713;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #5b21b6; 
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           HEADER (Logged Out State from Screenshot)
+        ========================================= */
+        .top-header {
+            background-color: var(--dark-bg);
+            padding: 10px 0;
+            color: white;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-bar input {
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: none;
+            width: 250px;
+        }
+
+        .login-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .login-input {
+            padding: 5px;
+            width: 120px;
+            border: none;
+            border-radius: 2px;
+        }
+
+        .login-input.username {
+            color: #333;
+        }
+
+        .captcha-box {
+            background-color: #fff;
+            color: #000;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            border-radius: 2px;
+        }
+        .captcha-box strong { font-size: 0.95rem; margin-left: 5px; }
+
+        .btn {
+            padding: 6px 15px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-login {
+            background-color: #e52b20;
+            color: white;
+        }
+
+        .btn-signup {
+            background-color: #444;
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        .main-nav {
+            background-color: var(--primary-pink);
+            border-bottom: 2px solid #ccc;
+            color: white;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 12px 10px;
+            position: relative;
+            border-right: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .nav-links li a.active {
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            background-color: red;
+            color: white;
+            font-size: 0.65rem;
+            padding: 1px 4px;
+            border-radius: 2px;
+            margin-left: 2px;
+        }
+
+        .nav-settings {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .toggle-btn {
+            background-color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        /* =========================================
+           3-COLUMN LAYOUT & SIDEBAR
+        ========================================= */
+        .three-col-main {
+            display: grid;
+            grid-template-columns: 200px 1fr 300px;
+            gap: 15px;
+            margin-top: 15px;
+            align-items: start;
+            min-height: 80vh;
+        }
+
+        .sidebar-column {
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-header {
+            background-color: #111;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .sidebar-header.active-header {
+            background-color: #000; 
+        }
+
+        .sidebar-list {
+            list-style: none;
+            background-color: #fff;
+        }
+
+        .sidebar-list li {
+            padding: 10px;
+            font-size: 0.85rem;
+            color: #333;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-list li:hover {
+            background-color: #f0f2f5;
+        }
+
+        .expanded-list li {
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            color: #444;
+        }
+
+        /* =========================================
+           CENTER COLUMN (Banner, Highlights, Odds)
+        ========================================= */
+        .center-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .soccer-banner {
+            width: 100%;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .soccer-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Highlights & Odds Table */
+        .highlights-section {
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .highlights-header {
+            background-color: var(--highlight-yellow);
+            color: #000;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-by {
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .view-by select {
+            padding: 2px 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            background-color: #fff;
+        }
+
+        .table-header {
+            display: flex;
+            background-color: #dfe4ea;
+            padding: 5px 0;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-empty { flex: 1; }
+        .header-col { width: 100px; }
+        .header-pin { width: 30px; }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: white;
+        }
+
+        .match-row:nth-child(even) { background-color: #f9f9f9; }
+
+        .match-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .match-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .team { color: #0056b3; cursor: pointer; }
+        .team:hover { text-decoration: underline; }
+
+        .dot-live {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #4caf50;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .match-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            min-height: 18px; 
+        }
+
+        .status-live { color: #4caf50; font-weight: bold; }
+
+        .icon-box {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            line-height: 16px;
+            text-align: center;
+            color: white;
+            border-radius: 2px;
+            font-size: 0.6rem;
+            font-weight: bold;
+        }
+
+        .icon-box.orange { background-color: #f39c12; }
+        .icon-box.blue { background-color: #3498db; }
+
+        .match-odds {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pte-text {
+            font-size: 0.7rem;
+            color: #777;
+            margin-right: 10px;
+        }
+
+        .odds-pair {
+            display: flex;
+            gap: 2px;
+            width: 95px;
+            justify-content: center;
+        }
+
+        .odd-btn {
+            width: 45px;
+            height: 30px;
+            border: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .odd-btn.back { background-color: var(--light-blue); }
+        .odd-btn.lay { background-color: var(--light-pink); }
+        .odd-btn:hover { filter: brightness(0.9); }
+
+        .pin-icon {
+            font-size: 0.9rem;
+            color: #999;
+            cursor: pointer;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* =========================================
+           RIGHT COLUMN (Bet Slip)
+        ========================================= */
+        .betslip-container {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 8px 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .betslip-body {
+            min-height: 250px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .empty-slip-msg {
+            font-size: 0.85rem;
+            color: #333;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .slip-item {
+            background: #f0f2f5;
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--light-blue);
+        }
+
+        /* Footer inside center */
+        .center-footer {
+            background-color: #f4f6f8;
+            padding: 40px 20px 20px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            margin-top: 20px;
+        }
+
+        .social-icons {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .divider-line {
+            height: 1px;
+            background-color: #d1d5db;
+            margin: 0 auto 25px;
+            width: 80%;
+            position: relative;
+        }
+
+        .browser-info {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #555;
+            font-size: 0.8rem;
+            margin: 0 3px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 1024px) {
+            .three-col-main { grid-template-columns: 1fr; }
+            .nav-links { overflow-x: auto; white-space: nowrap; }
+        }
+
+        @media (max-width: 768px) {
+            .login-area, .nav-settings { display: none; }
+            .mobile-menu-toggle { display: block; }
+            .match-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .match-odds { width: 100%; justify-content: space-between; }
+            .table-header { display: none; }
+        }
+    </style>
+</head>
+<body class="soccer-page">
+
+    <header class="top-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../../../index.html" style="font-size: 1.5rem; font-style: italic; font-weight: bold; color: white;">Betxbat333</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search Events">
+            </div>
+            
+            <div class="login-area">
+                <input type="text" value="Rifatt" class="login-input username">
+                <input type="password" placeholder="Password" class="login-input">
+                <div class="captcha-box">Captcha <strong>9674</strong></div>
+                <button class="btn btn-login">Login ➔</button>
+                <button class="btn btn-signup">Sign up</button>
+            </div>
+            
+            <div class="mobile-menu-toggle">☰</div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../in-play/inplay.html">In-Play</a></li>
+                <li><a href="../multimarket/multimarket.html">Multi Markets</a></li>
+                <li><a href="../Cricket/cricket.html">Cricket <span class="badge">6</span></a></li>
+                <li><a href="#" class="active">Soccer <span class="badge">35</span></a></li>
+                <li><a href="../tennis/tennis.html">Tennis <span class="badge">5</span></a></li>
+                <li><a href="#">Virtual Cricket</a></li>
+                <li><a href="../e-soccer/e-soccer.html">E-Soccer <span class="badge">6</span></a></li>
+                <li><a href="../kabaddi/kabaddi.html">Kabaddi <span class="badge">0</span></a></li>
+            </ul>
+            <div class="nav-settings">
+                <span class="timezone">Time Zone : GMT+5:30</span>
+                <div class="toggle-btn">One Click Bet</div>
+                <div class="setting-icon">⚙ Setting</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container three-col-main">
+        
+        <aside class="sidebar-column">
+            <div class="sidebar-header">Sports</div>
+            <ul class="sidebar-list">
+                <li>All Sports</li>
+            </ul>
+            <div class="sidebar-header active-header">Soccer</div>
+            <ul class="sidebar-list expanded-list">
+                <li>Croatian HNL</li>
+                <li>Greek Super League</li>
+                <li>Canadian Premier League</li>
+                <li>Portuguese Segunda Liga</li>
+                <li>Moldovan Super Liga</li>
+                <li>Portuguese Primeira Liga</li>
+                <li>Albanian Superliga</li>
+                <li>Turkish Super League</li>
+                <li>Moroccan Botola Pro 1</li>
+                <li>Slovakian Super League</li>
+                <li>Norwegian Eliteserien</li>
+                <li>Belgian Pro League</li>
+                <li>Hungarian NB I</li>
+                <li>Bosnian Premier League</li>
+                <li>German 3 Liga</li>
+                <li>Danish Superliga</li>
+                <li>Argentinian Primera Nacional</li>
+            </ul>
+        </aside>
+
+        <section class="center-column">
+
+            <div class="soccer-banner">
+                <img src="https://royalbossstaticcontent.sgp1.digitaloceanspaces.com/images/KV02.jpg" alt="Soccer Match">
+            </div>
+
+            <div class="highlights-section">
+                <div class="highlights-header">
+                    <span>Sports Highlights</span>
+                    <div class="view-by">View by <select><option>Time</option></select></div>
+                </div>
+
+                <div class="odds-table">
+                    <div class="table-header">
+                        <div class="header-empty"></div>
+                        <div class="header-col">1</div>
+                        <div class="header-col">x</div>
+                        <div class="header-col">2</div>
+                        <div class="header-pin"></div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="dot-live"></span> <span class="team">Dinamo Zagreb 2 - 1 Varazdin</span></div>
+                            <div class="match-meta">
+                                <span class="status-live">In-Play</span>
+                                <span class="icon-box blue">▶</span>
+                                <span class="icon-box orange">P</span>
+                            </div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="dot-live"></span> <span class="team">Athlitiki Enosi Larissa 0 - 1 Panserraikos</span></div>
+                            <div class="match-meta">
+                                <span class="status-live">In-Play</span>
+                                <span class="icon-box blue">▶</span>
+                                <span class="icon-box orange">P</span>
+                            </div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="dot-live"></span> <span class="team">Atletico Ottawa 0 - 1 Vancouver FC</span></div>
+                            <div class="match-meta">
+                                <span class="status-live">In-Play</span>
+                                <span class="icon-box blue">▶</span>
+                                <span class="icon-box orange">P</span>
+                            </div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="dot-live"></span> <span class="team">Benfica B 1 - 2 Maritimo</span></div>
+                            <div class="match-meta">
+                                <span class="status-live">In-Play</span>
+                                <span class="icon-box blue">▶</span>
+                                <span class="icon-box orange">P</span>
+                            </div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="team">Edinburgh City</span> <span style="color:#777; font-size: 0.75rem; font-weight:normal; margin: 0 4px;">v</span> <span class="team">Dumbarton</span></div>
+                            <div class="match-meta"></div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="team">Elgin City FC</span> <span style="color:#777; font-size: 0.75rem; font-weight:normal; margin: 0 4px;">v</span> <span class="team">Stranraer</span></div>
+                            <div class="match-meta"></div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="team">Exeter</span> <span style="color:#777; font-size: 0.75rem; font-weight:normal; margin: 0 4px;">v</span> <span class="team">Bradford</span></div>
+                            <div class="match-meta"></div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="team">Ghana</span> <span style="color:#777; font-size: 0.75rem; font-weight:normal; margin: 0 4px;">v</span> <span class="team">Panama</span></div>
+                            <div class="match-meta"></div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                    <div class="match-row">
+                        <div class="match-info">
+                            <div class="match-title"><span class="team">Uzbekistan</span> <span style="color:#777; font-size: 0.75rem; font-weight:normal; margin: 0 4px;">v</span> <span class="team">Colombia</span></div>
+                            <div class="match-meta"></div>
+                        </div>
+                        <div class="match-odds">
+                            <span class="pte-text">PTE0</span>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <div class="odds-pair"><button class="odd-btn back">0</button><button class="odd-btn lay">0</button></div>
+                            <span class="pin-icon">📌</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="center-footer">
+                <div class="social-icons">
+                    <span class="icon">✈️</span>
+                    <span class="icon">💬</span>
+                    <span class="icon">📱</span>
+                    <span class="icon">🔵</span>
+                    <span class="icon">📷</span>
+                </div>
+                <div class="divider-line"></div>
+                <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">Powered by <strong style="color:#000;">betfair</strong></p>
+                <div class="browser-info">
+                    <p>Our website works best in the newest and last prior version of these browsers:<br>Google Chrome.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">KYC</a> - 
+                    <a href="#">About Us</a> - 
+                    <a href="#">Privacy Policy</a> - 
+                    <a href="#">Responsible Gaming</a> - 
+                    <a href="#">Terms and Conditions</a> - 
+                    <a href="#">Underage Gaming Policy</a> - 
+                    <a href="#">Self-Exclusion Policy</a> - 
+                    <a href="#">Rules and Regulations</a>
+                </div>
+            </div>
+        </section>
+
+        <aside class="right-column">
+            <div class="betslip-container">
+                <div class="accordion-header">
+                    <span>Bet Slip</span>
+                    <span class="icon-minus">⊟</span>
+                </div>
+                <div class="betslip-body" id="betslip-content">
+                    <p class="empty-slip-msg">Click on the odds to add selections to the betslip.</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // One Click Bet Toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    if(this.classList.contains('active')) {
+                        this.style.backgroundColor = '#4caf50'; 
+                    } else {
+                        this.style.backgroundColor = '#333'; 
+                    }
+                });
+            }
+
+            // Bet Slip Logic
+            const oddButtons = document.querySelectorAll('.odd-btn');
+            const betslipContent = document.getElementById('betslip-content');
+            
+            oddButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const emptyMsg = document.querySelector('.empty-slip-msg');
+                    if (emptyMsg) emptyMsg.remove();
+
+                    const matchRow = this.closest('.match-row');
+                    const teams = matchRow.querySelectorAll('.team');
+                    
+                    // Logic to handle both "Team v Team" and "Team 2 - 1 Team" formats cleanly
+                    let matchName = "";
+                    if(teams.length > 1) {
+                        matchName = `${teams[0].innerText} v ${teams[1].innerText}`;
+                    } else {
+                        matchName = teams[0].innerText;
+                    }
+                    
+                    const betType = this.classList.contains('back') ? 'Back' : 'Lay';
+                    const color = this.classList.contains('back') ? 'var(--light-blue)' : 'var(--light-pink)';
+
+                    const slipItem = document.createElement('div');
+                    slipItem.className = 'slip-item';
+                    slipItem.style.borderLeftColor = color;
+                    slipItem.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                            <span style="color:#0056b3;">${matchName}</span>
+                            <strong style="cursor:pointer; color:red;" onclick="this.parentElement.parentElement.remove()">X</strong>
+                        </div>
+                        <div>Type: ${betType} | Odds: <strong>${this.innerText}</strong></div>
+                    `;
+                    betslipContent.appendChild(slipItem);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
